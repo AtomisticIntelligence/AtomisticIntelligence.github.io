@@ -7,6 +7,11 @@ window.NEWS = [
     zh: "🚀 原子智能实验室将于 2027 年初在复旦大学 AI³ 研究院成立，<a href=\"join.html\">欢迎加入！</a>"
   },
   {
+    date: "2026.12",
+    en: "Bowen presented <b>AtomisticSkills</b> at the 2026 MRS Fall Meeting in Boston (Symposium MT02, talk MT02.04.04). <a href=\"https://www.mrs.org/docs/default-source/meetings-events/fall-meetings/2026/f26-program.pdf\" target=\"_blank\" rel=\"noopener\">Meeting program (PDF)</a>.",
+    zh: "邓博文在 2026 年美国材料研究学会（MRS）秋季会议（波士顿）作报告，介绍 <b>AtomisticSkills</b>（Symposium MT02，报告编号 MT02.04.04）。<a href=\"https://www.mrs.org/docs/default-source/meetings-events/fall-meetings/2026/f26-program.pdf\" target=\"_blank\" rel=\"noopener\">会议程序（PDF）</a>。"
+  },
+  {
     date: "2026.05",
     en: "New preprint: <a href=\"https://arxiv.org/abs/2605.24002\" target=\"_blank\" rel=\"noopener\">Harnessing AtomisticSkills for Agentic Atomistic Research</a>.",
     zh: "新预印本：<a href=\"https://arxiv.org/abs/2605.24002\" target=\"_blank\" rel=\"noopener\">Harnessing AtomisticSkills for Agentic Atomistic Research</a>。"
