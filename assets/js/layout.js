@@ -8,6 +8,7 @@
     { id: 'publications', href: 'publications.html', en: 'Publications', zh: '论文成果' },
     { id: 'people',       href: 'people.html',       en: 'People',       zh: '团队成员' },
     { id: 'news',         href: 'news.html',         en: 'News',         zh: '新闻动态' },
+    { id: 'resources',    href: 'resources.html',   en: 'Resources',    zh: '学习资源' },
     { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true }
   ];
 
