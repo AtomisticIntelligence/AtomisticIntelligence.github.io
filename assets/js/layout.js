@@ -10,8 +10,7 @@
     { id: 'news',         href: 'news.html',         en: 'News',         zh: '新闻动态' },
     { id: 'resources',    href: 'resources.html',   en: 'Resources',    zh: '学习资源',
       children: [
-        { href: '/StudyGuide/',              en: 'Course recommendation', zh: '课程推荐' },
-        { href: '/StudyGuide/courses.html',  en: 'Course catalogue',      zh: '课程目录' }
+        { href: '/StudyGuide/', en: 'Course recommendation', zh: '课程推荐' }
       ] },
     { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true }
   ];
