@@ -8,7 +8,11 @@
     { id: 'publications', href: 'publications.html', en: 'Publications', zh: '论文成果' },
     { id: 'people',       href: 'people.html',       en: 'People',       zh: '团队成员' },
     { id: 'news',         href: 'news.html',         en: 'News',         zh: '新闻动态' },
-    { id: 'resources',    href: 'resources.html',   en: 'Resources',    zh: '学习资源' },
+    { id: 'resources',    href: 'resources.html',   en: 'Resources',    zh: '学习资源',
+      children: [
+        { href: '/StudyGuide/',              en: 'Course recommendation', zh: '课程推荐' },
+        { href: '/StudyGuide/courses.html',  en: 'Course catalogue',      zh: '课程目录' }
+      ] },
     { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true }
   ];
 
@@ -16,8 +20,14 @@
 
   var links = NAV.map(function (n) {
     var cls = [n.cta ? 'nav__cta' : '', n.id === page ? 'is-active' : ''].join(' ').trim();
-    return '<a href="' + n.href + '"' + (cls ? ' class="' + cls + '"' : '') +
+    var a = '<a href="' + n.href + '"' + (cls ? ' class="' + cls + '"' : '') +
       (n.id === page ? ' aria-current="page"' : '') + '>' + t(n.en, n.zh) + '</a>';
+    if (!n.children) return a;
+    var sub = n.children.map(function (c) {
+      return '<a href="' + c.href + '">' + t(c.en, c.zh) + '</a>';
+    }).join('');
+    return '<div class="nav__item nav__item--sub">' + a +
+      '<div class="nav__sub"><div class="nav__sub-inner">' + sub + '</div></div></div>';
   }).join('');
 
   var header =
