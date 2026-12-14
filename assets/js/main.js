@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 // Contact email, stored in two parts so the full address never appears in the page source (anti-spam).
 // The page shows "name (at) domain"; clicking still opens a normal mail window. Leave empty for a placeholder.
-var CONTACT_EMAIL = ['bowendeng0315', 'gmail.com'];
+var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
 
 (function () {
   var root = document.documentElement;
