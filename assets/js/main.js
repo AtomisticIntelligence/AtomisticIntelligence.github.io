@@ -19,6 +19,11 @@ var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
     root.setAttribute('data-lang', lang);
     root.lang = lang === 'zh' ? 'zh-CN' : 'en';
     try { localStorage.setItem('ail-lang', lang); } catch (e) {}
+    try {
+      var h = location.hostname;
+      var dom = (h === 'atomistics.ai' || h.slice(-14) === '.atomistics.ai') ? '; domain=.atomistics.ai' : '';
+      document.cookie = 'ail_lang=' + lang + dom + '; path=/; max-age=31536000; samesite=lax';
+    } catch (e) {}
   });
 
   // ----- Mobile menu -----

@@ -1,16 +1,32 @@
 // Runs in <head> before first paint so the page never flashes the wrong language.
-// Order: ?lang= in the URL > the visitor's saved choice (中/EN button) > system/browser language.
-// A Chinese system language gives Chinese, any other gives English; Chinese if the browser reports none.
+// Priority: ?lang= > shared .atomistics.ai cookie (ail_lang) > localStorage['ail-lang'] > default 'en'.
 (function () {
-  var lang = 'zh';
-  var sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-  if (sys) lang = /^zh\b/i.test(sys) ? 'zh' : 'en';
+  var lang = 'en';
+  var saved = null;
+  var cookieLang = null;
+  try { saved = localStorage.getItem('ail-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'zh') lang = saved;
   try {
-    var saved = localStorage.getItem('ail-lang');
-    if (saved === 'en' || saved === 'zh') lang = saved;
+    var cm = document.cookie.match(/(?:^|;\s*)ail_lang=(en|zh)(?:;|$)/);
+    if (cm) cookieLang = cm[1];
   } catch (e) {}
-  var m = /[?&]lang=(en|zh)\b/.exec(location.search); // ?lang=en for sharing an English link
-  if (m) lang = m[1];
+  if (cookieLang) lang = cookieLang;
+  var qm = /[?&]lang=(en|zh)\b/.exec(location.search);
+  if (qm) lang = qm[1];
+
+  function writeLang(next) {
+    try { localStorage.setItem('ail-lang', next); } catch (e) {}
+    try {
+      var h = location.hostname;
+      var dom = (h === 'atomistics.ai' || h.slice(-14) === '.atomistics.ai') ? '; domain=.atomistics.ai' : '';
+      document.cookie = 'ail_lang=' + next + dom + '; path=/; max-age=31536000; samesite=lax';
+    } catch (e) {}
+  }
+
+  if (qm) writeLang(lang);
+  else if (cookieLang && cookieLang !== saved) { try { localStorage.setItem('ail-lang', lang); } catch (e) {} }
+  else if (!cookieLang && (saved === 'en' || saved === 'zh')) writeLang(lang);
+
   document.documentElement.setAttribute('data-lang', lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 })();
