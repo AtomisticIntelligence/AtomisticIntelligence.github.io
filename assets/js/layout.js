@@ -13,15 +13,19 @@
         { href: 'https://slides.atomistics.ai/', en: 'Research slides', zh: '研究演示' },
         { href: '/StudyGuide/', en: 'Course recommendation', zh: '课程推荐' }
       ] },
-    { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true }
+    { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true },
+    { id: 'portal',       href: 'https://portal.atomistics.ai/', en: 'Team Portal', zh: '组内门户', portal: true }
   ];
+
+  var PORTAL_ICON = '<svg class="nav__portal-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
   function t(en, zh) { return '<span class="l-en">' + en + '</span><span class="l-zh">' + zh + '</span>'; }
 
   var links = NAV.map(function (n) {
-    var cls = [n.cta ? 'nav__cta' : '', n.id === page ? 'is-active' : ''].join(' ').trim();
+    var cls = [n.cta ? 'nav__cta' : '', n.portal ? 'nav__portal' : '', n.id === page ? 'is-active' : ''].join(' ').trim();
+    var label = (n.portal ? PORTAL_ICON : '') + t(n.en, n.zh);
     var a = '<a href="' + n.href + '"' + (cls ? ' class="' + cls + '"' : '') +
-      (n.id === page ? ' aria-current="page"' : '') + '>' + t(n.en, n.zh) + '</a>';
+      (n.id === page ? ' aria-current="page"' : '') + '>' + label + '</a>';
     if (!n.children) return a;
     var sub = n.children.map(function (c) {
       return '<a href="' + c.href + '">' + t(c.en, c.zh) + '</a>';
@@ -61,6 +65,7 @@
           '<div>' + t('Institute of AI Innovation and Industry (AI³), Fudan University', '复旦大学人工智能创新与产业研究院（AI³）') + '</div>' +
         '</div>' +
         '<div class="footer__links">' +
+          '<a href="https://portal.atomistics.ai/">' + t('Team Portal', '组内门户') + '</a>' +
           '<a href="https://github.com/AtomisticIntelligence" target="_blank" rel="noopener">GitHub</a>' +
           '<a href="https://scholar.google.com/citations?user=PRPXA0QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>' +
           '<a href="https://ai3.fudan.edu.cn/" target="_blank" rel="noopener">Fudan AI³</a>' +
