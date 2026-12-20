@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // Site config — edit here.
 // ---------------------------------------------------------------------------
-// Contact email, stored in two parts so the full address never appears in the page source (anti-spam).
-// The page shows "name (at) domain"; clicking still opens a normal mail window. Leave empty for a placeholder.
+// Contact email, stored in two parts. The page shows the plain address (contact@atomistics.ai)
+// as a normal mailto link. Leave empty for a placeholder.
 var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
 
 (function () {
@@ -38,12 +38,10 @@ var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
   // ----- Email -----
   document.querySelectorAll('.js-email').forEach(function (a) {
     if (CONTACT_EMAIL && CONTACT_EMAIL.length === 2) {
-      a.textContent = CONTACT_EMAIL[0] + ' (at) ' + CONTACT_EMAIL[1];
-      a.addEventListener('click', function (e) {  // build the mailto link only when clicked
-        e.preventDefault();
-        location.href = 'mail' + 'to:' + CONTACT_EMAIL.join('@');
-      });
-      a.href = '#';
+      var address = CONTACT_EMAIL[0] + '@' + CONTACT_EMAIL[1];
+      a.textContent = address;
+      a.href = 'mailto:' + address;
+      a.setAttribute('aria-label', 'Email ' + address);
     } else {
       a.removeAttribute('href');
       a.textContent = '[email to be added]';
