@@ -3,7 +3,8 @@
 Website of the Atomistic Intelligence Lab (PI: Bowen Deng), Institute of AI Innovation and Industry (AI³), Fudan University.
 
 Plain static HTML/CSS/JS: no build step and no external fonts or CDNs, so it loads quickly from mainland China.
-The language follows the visitor's system/browser language: Chinese systems get Chinese, everything else gets English. Visitors can switch with the 中/EN button, and their choice is remembered. `?lang=en` or `?lang=zh` in the URL forces a language.
+The site opens in English by default. Visitors can switch with the 中/EN button, and their choice is remembered. `?lang=en` or `?lang=zh` in the URL forces a language.
+Search-engine metadata (`<title>`, description, Open Graph tags) is English only; the Chinese text on the pages is shown by the language toggle, not by the indexable metadata.
 
 ## Pages
 
@@ -28,6 +29,8 @@ The language follows the visitor's system/browser language: Chinese systems get 
 | Contact email | `CONTACT_EMAIL` at the top of `assets/js/main.js` |
 | Colors / layout | `assets/css/style.css` |
 | Logos | `assets/img/logo/` (`*_whitepurple.svg` = white text + violet accent, made from `*_blackpurple.svg` for dark backgrounds; `mark.svg` = atom mark) |
+| Page title / description (SEO) | `<head>` of each page (English only; update the matching `og:title` / `og:description` too — the home page keeps a short `og:description` tagline) |
+| Sitemap | `sitemap.xml` (add a `<url>` when adding a new page); `robots.txt` points to it; `publications.html` is a redirect stub and is not in the sitemap |
 
 Text on the pages has an `.l-en` and an `.l-zh` version side by side (the `publications.html` redirect page is the exception).
 
