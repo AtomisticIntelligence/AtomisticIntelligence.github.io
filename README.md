@@ -11,9 +11,10 @@ The language follows the visitor's system/browser language: Chinese systems get 
 |---|---|
 | 首页 Home | `index.html` |
 | 研究方向 Research | `research.html` |
-| 论文成果 Publications | `publications.html` |
 | 团队成员 People | `people.html` |
 | 新闻动态 News | `news.html` |
+| 开放资源 Resources | `resources.html` (includes the full publications list) |
+| 论文成果 Publications | `resources.html#publications` (anchor in the Resources page; `publications.html` redirects here) |
 | 加入我们 Join Us | `join.html` |
 
 ## Common edits
@@ -28,7 +29,7 @@ The language follows the visitor's system/browser language: Chinese systems get 
 | Colors / layout | `assets/css/style.css` |
 | Logos | `assets/img/logo/` (`*_whitepurple.svg` = white text + violet accent, made from `*_blackpurple.svg` for dark backgrounds; `mark.svg` = atom mark) |
 
-Text on the pages has an `.l-en` and an `.l-zh` version side by side.
+Text on the pages has an `.l-en` and an `.l-zh` version side by side (the `publications.html` redirect page is the exception).
 
 ## Preview locally
 

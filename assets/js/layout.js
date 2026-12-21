@@ -5,11 +5,11 @@
   var NAV = [
     { id: 'home',         href: 'index.html',        en: 'Home',         zh: '首页' },
     { id: 'research',     href: 'research.html',     en: 'Research',     zh: '研究方向' },
-    { id: 'publications', href: 'publications.html', en: 'Publications', zh: '论文成果' },
     { id: 'people',       href: 'people.html',       en: 'People',       zh: '团队成员' },
     { id: 'news',         href: 'news.html',         en: 'News',         zh: '新闻动态' },
     { id: 'resources',    href: 'resources.html',   en: 'Resources',    zh: '开放资源',
       children: [
+        { href: 'resources.html#publications', en: 'Publications', zh: '论文成果' },
         { href: 'https://slides.atomistics.ai/', en: 'Research slides', zh: '研究演示' },
         { href: '/StudyGuide/', en: 'Course recommendation', zh: '课程推荐' }
       ] },
