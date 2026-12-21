@@ -67,8 +67,6 @@ html[data-lang="zh"] body { line-height: 1.8; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 650; letter-spacing: .01em; flex-shrink: 0; }
 .brand:hover { text-decoration: none; }
 .brand__logo { display: block; height: 21px; width: auto; }
-.brand__cn { color: rgba(255, 255, 255, .85); font-weight: 600; font-size: 15px; letter-spacing: .08em; white-space: nowrap; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .25); }
-@media (max-width: 1220px) { .brand__cn { display: none !important; } }
 @media (max-width: 420px) { .brand__logo { height: 17px; } }
 .nav__links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav__links a { color: rgba(255, 255, 255, .75); font-size: 14.5px; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
