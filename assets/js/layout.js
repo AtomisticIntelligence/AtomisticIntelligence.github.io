@@ -11,7 +11,8 @@
       children: [
         { href: 'resources.html#publications', en: 'Publications', zh: '论文成果' },
         { href: 'https://slides.atomistics.ai/', en: 'Research slides', zh: '研究演示' },
-        { href: '/StudyGuide/', en: 'Course recommendation', zh: '课程推荐' }
+        { href: '/StudyGuide/', en: 'Course recommendation', zh: '课程推荐' },
+        { href: 'https://github.com/AtomisticIntelligence', en: 'GitHub organization', zh: 'GitHub 组织', external: true }
       ] },
     { id: 'join',         href: 'join.html',         en: 'Join Us',      zh: '加入我们', cta: true },
     { id: 'portal',       href: 'https://portal.atomistics.ai/', en: 'Team Portal', zh: '组内门户', portal: true }
@@ -28,7 +29,7 @@
       (n.id === page ? ' aria-current="page"' : '') + '>' + label + '</a>';
     if (!n.children) return a;
     var sub = n.children.map(function (c) {
-      return '<a href="' + c.href + '">' + t(c.en, c.zh) + '</a>';
+      return '<a href="' + c.href + '"' + (c.external ? ' target="_blank" rel="noopener"' : '') + '>' + t(c.en, c.zh) + '</a>';
     }).join('');
     return '<div class="nav__item nav__item--sub">' + a +
       '<div class="nav__sub"><div class="nav__sub-inner">' + sub + '</div></div></div>';
