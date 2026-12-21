@@ -58,8 +58,9 @@ html[data-lang="zh"] body { line-height: 1.8; }
   border-bottom: 1px solid rgba(255, 255, 255, .06);
   padding-top: env(safe-area-inset-top, 0px);
 }
+/* Full-bleed bar: the logo sits at the left gutter; page content keeps its own .wrap width. */
 .nav__inner {
-  max-width: 1160px; margin: 0 auto; height: var(--nav-h);
+  height: var(--nav-h);
   padding-inline: clamp(16px, 4vw, 32px);
   display: flex; align-items: center; gap: 16px;
 }
