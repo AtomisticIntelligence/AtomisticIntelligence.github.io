@@ -38,9 +38,8 @@
   var header =
     '<header class="nav" id="top">' +
       '<div class="nav__inner">' +
-        '<a class="brand" href="index.html" aria-label="原子智能实验室 Atomistic Intelligence Lab">' +
+        '<a class="brand" href="index.html" aria-label="Atomistic Intelligence Lab">' +
           '<img class="brand__logo" src="assets/img/logo/AtomisticIntelligenceLab_horizontal_whitepurple.svg" alt="Atomistic Intelligence Lab">' +
-          '<span class="brand__cn l-zh">原子智能实验室</span>' +
         '</a>' +
         '<nav class="nav__links" id="nav-links" aria-label="Main">' + links + '</nav>' +
         '<div class="nav__tools">' +
