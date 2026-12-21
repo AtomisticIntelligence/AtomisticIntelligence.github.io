@@ -2,7 +2,7 @@
 // - authors: plain text; "B. Deng" is bolded automatically. * corresponding, ‡ equal contribution.
 // - venue: journal / conference; may contain <i>…</i>.
 // - img: file in assets/img/papers/ (leave empty for an auto-generated placeholder).
-// - topics: any of "agents", "mlip", "materials" (used by the filter on the Publications page).
+// - topics: any of "agents", "mlip", "materials" (used by the filter on the Resources page).
 // - selected: true → shown on Home and in "Selected".
 window.TOPICS = {
   agents:    { en: "Scientific AI Agents", zh: "科学智能体" },

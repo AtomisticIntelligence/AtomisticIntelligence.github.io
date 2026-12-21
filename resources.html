@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>开放资源 Resources · 原子智能实验室</title>
-  <meta name="description" content="原子智能实验室开放资源：课题组公开研究演示与报告（Slides）、AI for Science 课程指南与目录，以及实验室开源工具仓库。Open resources from the Atomistic Intelligence Lab: public research slides, an AI for Science course guide, and open-source repositories.">
+  <meta name="description" content="原子智能实验室开放资源：课题组论文成果、公开研究演示与报告（Slides）、AI for Science 课程指南与目录，以及实验室开源工具仓库。Open resources from the Atomistic Intelligence Lab: group publications, public research slides, an AI for Science course guide, and open-source repositories.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/lang-init.js"></script>
@@ -17,7 +17,7 @@
     <div class="wrap">
       <p class="kicker kicker--light"><span class="l-en">Resources</span><span class="l-zh">开放资源</span></p>
       <h1><span class="l-en">Open resources</span><span class="l-zh">开放资源</span></h1>
-      <p><span class="l-en">Public interactive research slides from our group, a structured AI for Science course guide for students entering the field, and the open-source repositories behind our tools.</span><span class="l-zh">课题组对外公开的研究演示与交互式汇报（Slides）、面向跨学科学生的 AI for Science 课程指南与目录，以及开源工具仓库。</span></p>
+      <p><span class="l-en">Public interactive research slides from our group, a structured AI for Science course guide for students entering the field, the open-source repositories behind our tools, and the complete list of our publications.</span><span class="l-zh">课题组对外公开的研究演示与交互式汇报（Slides）、面向跨学科学生的 AI for Science 课程指南与目录、开源工具仓库，以及课题组论文成果的完整列表。</span></p>
     </div>
   </section>
 
@@ -48,8 +48,29 @@
       <p class="muted" style="margin-top:26px"><span class="l-en">All public slides and recommended courses are free to access; course links were last checked in December 2026.</span><span class="l-zh">所有公开演示与推荐课程均可免费访问；课程链接最后核查于 2026 年 12 月。</span></p>
     </div>
   </section>
+
+  <section class="section section--tint" id="publications">
+    <div class="wrap">
+      <p class="kicker"><span class="l-en">Publications</span><span class="l-zh">论文成果</span></p>
+      <h2 class="section__title"><span class="l-en">All publications</span><span class="l-zh">论文列表</span></h2>
+      <p class="pub-legend">
+        <span class="l-en">* corresponding author · ‡ equal contribution · Also on</span>
+        <span class="l-zh">* 通讯作者 · ‡ 共同第一作者 · 完整引用数据见</span>
+        <a href="https://scholar.google.com/citations?user=PRPXA0QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </p>
+      <div class="pub-toolbar">
+        <div class="chips" id="pub-filters" role="group" aria-label="Filter"></div>
+        <div class="pub-toolbar__right">
+          <input class="search" id="pub-search" type="search" placeholder="Search · 搜索" aria-label="Search publications">
+          <span class="pub-count" id="pub-count"></span>
+        </div>
+      </div>
+      <div id="all-pubs"></div>
+    </div>
+  </section>
 </main>
 
+<script src="assets/js/data/publications.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -33,6 +33,12 @@ var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
       var open = links.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', String(open));
     });
+    // Close the menu after a link is clicked (e.g. an in-page anchor like #publications).
+    links.addEventListener('click', function (e) {
+      if (!e.target.closest('a')) return;
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
   }
 
   // ----- Email -----
@@ -81,7 +87,7 @@ var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
     el.innerHTML = pubs.filter(function (p) { return p.topics.indexOf(topic) >= 0; }).slice(0, n).map(pubCard).join('');
   });
 
-  // Publications page: full list, grouped by year, with filters + search
+  // Resources page: full publications list, grouped by year, with filters + search
   var all = $('#all-pubs');
   if (all) {
     var filters = $('#pub-filters'), search = $('#pub-search'), count = $('#pub-count');
@@ -109,7 +115,7 @@ var CONTACT_EMAIL = ['contact', 'atomistics.ai'];
         if (q && (p.title + ' ' + p.authors + ' ' + p.venue).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
-      count.innerHTML = t(list.length + ' papers', '共 ' + list.length + ' 篇');
+      count.innerHTML = t(list.length + (list.length === 1 ? ' paper' : ' papers'), '共 ' + list.length + ' 篇');
       var years = [];
       list.forEach(function (p) { if (years.indexOf(p.year) < 0) years.push(p.year); });
       all.innerHTML = years.length ? years.map(function (y) {
