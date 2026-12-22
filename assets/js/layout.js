@@ -22,8 +22,8 @@
 
   function t(en, zh) { return '<span class="l-en">' + en + '</span><span class="l-zh">' + zh + '</span>'; }
 
-  var links = NAV.map(function (n) {
-    var cls = [n.cta ? 'nav__cta' : '', n.portal ? 'nav__portal' : '', n.id === page ? 'is-active' : ''].join(' ').trim();
+  function linkHtml(n, extra) {
+    var cls = [n.cta ? 'nav__cta' : '', n.portal ? 'nav__portal' : '', n.id === page ? 'is-active' : '', extra || ''].join(' ').trim();
     var label = (n.portal ? PORTAL_ICON : '') + t(n.en, n.zh);
     var a = '<a href="' + n.href + '"' + (cls ? ' class="' + cls + '"' : '') +
       (n.id === page ? ' aria-current="page"' : '') + '>' + label + '</a>';
@@ -33,7 +33,14 @@
     }).join('');
     return '<div class="nav__item nav__item--sub">' + a +
       '<div class="nav__sub"><div class="nav__sub-inner">' + sub + '</div></div></div>';
-  }).join('');
+  }
+
+  // The primary links are centred in the bar; Join / Team Portal belong to the
+  // right-hand action group and are repeated inside the mobile menu.
+  function isAction(n) { return !!(n.cta || n.portal); }
+  var primaryLinks = NAV.filter(function (n) { return !isAction(n); }).map(function (n) { return linkHtml(n); }).join('');
+  var barActions = NAV.filter(isAction).map(function (n) { return linkHtml(n, 'nav__bar-only'); }).join('');
+  var menuActions = NAV.filter(isAction).map(function (n) { return linkHtml(n, 'nav__menu-only'); }).join('');
 
   var header =
     '<header class="nav" id="top">' +
@@ -41,8 +48,8 @@
         '<a class="brand" href="index.html" aria-label="Atomistic Intelligence Lab">' +
           '<img class="brand__logo" src="assets/img/logo/AtomisticIntelligenceLab_horizontal_whitepurple.svg" alt="Atomistic Intelligence Lab">' +
         '</a>' +
-        '<nav class="nav__links" id="nav-links" aria-label="Main">' + links + '</nav>' +
-        '<div class="nav__tools">' +
+        '<nav class="nav__links" id="nav-links" aria-label="Main">' + primaryLinks + menuActions + '</nav>' +
+        '<div class="nav__tools">' + barActions +
           '<button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言 / Switch language">' +
             '<span class="lang-toggle__opt lang-toggle__opt--zh">中</span>' +
             '<span class="lang-toggle__opt lang-toggle__opt--en">EN</span>' +

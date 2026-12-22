@@ -58,32 +58,45 @@ html[data-lang="zh"] body { line-height: 1.8; }
   border-bottom: 1px solid rgba(255, 255, 255, .06);
   padding-top: env(safe-area-inset-top, 0px);
 }
-/* Full-bleed bar: the logo sits at the left gutter; page content keeps its own .wrap width. */
+/* Full-bleed bar: the logo sits at the left gutter, the primary links are centred,
+   and the action group sits at the right gutter; page content keeps its own .wrap width. */
 .nav__inner {
   height: var(--nav-h);
   padding-inline: clamp(16px, 4vw, 32px);
-  display: flex; align-items: center; gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center; column-gap: 16px;
 }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 650; letter-spacing: .01em; flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 650; letter-spacing: .01em; flex-shrink: 0; justify-self: start; }
 .brand:hover { text-decoration: none; }
 .brand__logo { display: block; height: 21px; width: auto; }
 @media (max-width: 420px) { .brand__logo { height: 17px; } }
-.nav__links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav__links { display: flex; align-items: center; gap: 2px; justify-self: center; }
 .nav__links a { color: rgba(255, 255, 255, .75); font-size: 14.5px; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
 .nav__links a:hover { color: #fff; background: rgba(255, 255, 255, .07); text-decoration: none; }
 .nav__links a.is-active { color: #fff; background: rgba(255, 255, 255, .1); }
-.nav__links .nav__cta { color: #fff; background: var(--accent-btn); font-weight: 600; margin-left: 6px; padding: 8px 12px; }
-.nav__links .nav__cta:hover, .nav__links .nav__cta.is-active { background: var(--accent); color: #fff; }
-.nav__links .nav__portal {
-  display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, .20); color: rgba(255, 255, 255, .82);
-  background: rgba(255, 255, 255, .04); font-size: 13.5px; font-weight: 550;
+/* Action links: Join / Team Portal sit in the right-hand group on desktop and are
+   repeated inside the mobile menu (.nav__bar-only / .nav__menu-only). */
+.nav__links .nav__cta, .nav__tools .nav__cta {
+  color: #fff; background: var(--accent-btn); font-weight: 600; padding: 8px 12px;
+  border-radius: 8px; font-size: 14.5px; white-space: nowrap; text-decoration: none;
 }
-.nav__links .nav__portal:hover {
-  border-color: var(--accent); background: rgba(129, 108, 255, .14); color: #fff;
+.nav__links .nav__cta { margin-left: 6px; }
+.nav__tools .nav__cta { margin-left: 0; }
+.nav__links .nav__cta:hover, .nav__links .nav__cta.is-active,
+.nav__tools .nav__cta:hover, .nav__tools .nav__cta.is-active { background: var(--accent); color: #fff; text-decoration: none; }
+.nav__links .nav__portal, .nav__tools .nav__portal {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .20); border-radius: 8px; color: rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .04); font-size: 13.5px; font-weight: 550; white-space: nowrap; text-decoration: none;
+}
+.nav__links .nav__portal { margin-left: 6px; }
+.nav__tools .nav__portal { margin-left: 0; }
+.nav__links .nav__portal:hover, .nav__tools .nav__portal:hover {
+  border-color: var(--accent); background: rgba(129, 108, 255, .14); color: #fff; text-decoration: none;
 }
 .nav__portal-ico { width: 13px; height: 13px; flex-shrink: 0; opacity: .85; }
-.nav__tools { display: flex; align-items: center; gap: 8px; }
+.nav__tools { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.nav__links .nav__menu-only { display: none; }
 
 /* Nav: Resources dropdown */
 .nav__item { position: relative; display: flex; align-items: center; }
@@ -121,16 +134,20 @@ html[data-lang="en"] .lang-toggle__opt--en { background: #fff; color: var(--navy
 .nav__burger span { display: block; height: 2px; background: #fff; border-radius: 2px; margin: 4px 0; transition: transform .2s, opacity .2s; }
 
 @media (max-width: 1060px) {
+  .nav__inner { display: flex; align-items: center; gap: 16px; }
   .nav__burger { display: block; }
   .nav__tools { margin-left: auto; }
+  .nav__tools .nav__bar-only { display: none; }
   .nav__links {
     position: absolute; left: 0; right: 0; top: 100%;
+    justify-self: auto;
     flex-direction: column; align-items: stretch; gap: 0;
     background: var(--navy); border-bottom: 1px solid rgba(255, 255, 255, .08);
     padding: 8px clamp(16px, 4vw, 32px) 16px; display: none;
   }
   .nav__links.is-open { display: flex; }
   .nav__links a { padding: 12px 8px; font-size: 16px; }
+  .nav__links .nav__menu-only { display: block; }
   .nav__links .nav__cta { margin: 8px 0 0; text-align: center; }
   .nav__links .nav__portal { margin: 8px 0 0; justify-content: center; padding: 11px 12px; font-size: 15px; }
   .nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
