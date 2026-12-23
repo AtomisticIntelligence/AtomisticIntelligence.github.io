@@ -3,7 +3,7 @@
   var page = document.body.getAttribute('data-page') || 'home';
 
   var NAV = [
-    { id: 'home',         href: 'index.html',        en: 'Home',         zh: '首页' },
+    { id: 'home',         href: '/',                 en: 'Home',         zh: '首页' },
     { id: 'research',     href: 'research.html',     en: 'Research',     zh: '研究方向' },
     { id: 'people',       href: 'people.html',       en: 'People',       zh: '团队成员' },
     { id: 'news',         href: 'news.html',         en: 'News',         zh: '新闻动态' },
@@ -45,7 +45,7 @@
   var header =
     '<header class="nav" id="top">' +
       '<div class="nav__inner">' +
-        '<a class="brand" href="index.html" aria-label="Atomistic Intelligence Lab">' +
+        '<a class="brand" href="/" aria-label="Atomistic Intelligence Lab">' +
           '<img class="brand__logo" src="assets/img/logo/AtomisticIntelligenceLab_horizontal_whitepurple.svg" alt="Atomistic Intelligence Lab">' +
         '</a>' +
         '<nav class="nav__links" id="nav-links" aria-label="Main">' + primaryLinks + menuActions + '</nav>' +
